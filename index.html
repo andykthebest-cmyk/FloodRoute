@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FloodRoute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>FloodRoute</h1>
+  <p class="lead">Find the safest road to a shelter, in cities around the world.</p>
+
+  <div class="answer" id="answer" role="status" aria-live="polite">
+    <div id="headline"></div>
+    <div id="sub"></div>
+  </div>
+
+  <div class="mapbox"><canvas id="map" role="img" aria-label="Map of cities, roads, shelters and your route"></canvas></div>
+
+  <div class="row">
+    <label class="f">Place<select id="region"></select></label>
+    <label class="f" id="viewbar">Map area<select id="view"></select></label>
+    <button id="back" hidden>Back to world map</button>
+  </div>
+
+  <div id="city" hidden>
+    <div class="row" role="group" aria-label="Map tool">
+      <button id="mStart" aria-pressed="true">Set my location</button>
+      <button id="mBlock" aria-pressed="false">Close roads</button>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="row">
+      <label class="f">I am at<select id="where"></select></label>
+      <label class="f">Rain<select id="rain">
+        <option value="0.5">Light</option>
+        <option value="1" selected>Moderate</option>
+        <option value="1.5">Heavy</option>
+        <option value="2">Extreme</option>
+      </select></label>
+      <label class="f">Travel<select id="travel">
+        <option value="walk">On foot</option>
+        <option value="drive">By vehicle</option>
+      </select></label>
+    </div>
+    <div id="results" hidden>
+      <h2>Shelters, safest first</h2>
+      <ol class="list" id="options"></ol>
+      <h2>Directions</h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <details id="repBox"><summary>Evacuation report</summary>
+      <pre id="report"></pre>
+      <div class="row"><button id="copy">Copy report</button></div>
+    </details>
+    <div class="legend">
+      <span><i style="background:#1c8a57"></i>Low-risk road</span>
+      <span><i style="background:#d9a21f"></i>Risky road</span>
+      <span><i style="background:#c83a30"></i>Closed or flooded</span>
+      <span><i style="background:#1c8a57;border-radius:0"></i>Shelter</span>
+      <span><i style="background:#2c74a8;border-radius:50%"></i>You</span>
+    </div>
+  </div>
+
+  <p class="foot" id="check"></p>
+  <p class="foot" id="engine"></p>
+  <p class="foot">Road lengths and flood risk are estimates from sample data, and shelters are examples, not official ones. In an emergency, follow your local authorities.</p>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
